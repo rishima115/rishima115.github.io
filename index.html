@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rishima Sharma — Computer Science Engineering student and software developer. Projects in Python, Flask, Java, SQL and web technologies." />
+  <title>Rishima Sharma | Software Developer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111a2e;
+      --panel-2: #151f36;
+      --text: #edf2ff;
+      --muted: #a7b3ca;
+      --line: rgba(180, 198, 230, .16);
+      --accent: #8b9cff;
+      --accent-2: #64dfc1;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(93, 111, 220, .17), transparent 30rem),
+        radial-gradient(circle at 0% 35%, rgba(57, 196, 164, .08), transparent 26rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 16, 32, .82); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .02em; }
+    .brand span { color: var(--accent-2); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .hero { padding: 92px 0 78px; display: grid; grid-template-columns: 1.4fr .8fr; gap: 48px; align-items: center; }
+    .eyebrow { color: var(--accent-2); font-size: .82rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.055em; margin: 14px 0 18px; }
+    h1 .accent { color: var(--accent); }
+    .lead { max-width: 680px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; font-weight: 700; border: 1px solid var(--line); transition: .2s ease; }
+    .btn.primary { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-card { background: linear-gradient(145deg, rgba(139,156,255,.15), rgba(100,223,193,.06)); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.2); }
+    .hero-card .initials { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1020; font-size: 1.7rem; font-weight: 900; margin-bottom: 22px; }
+    .stat { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
+    .stat strong { color: var(--text); }
+    section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.04em; margin: 0; }
+    .sub { color: var(--muted); margin: 6px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: rgba(17, 26, 46, .82); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); margin: 0 0 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { color: #cbd5ed; background: rgba(139,156,255,.1); border: 1px solid rgba(139,156,255,.18); border-radius: 999px; padding: 4px 10px; font-size: .78rem; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; color: var(--accent-2); font-size: .9rem; font-weight: 700; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill-group h3 { color: var(--accent-2); font-size: .95rem; margin: 0 0 10px; }
+    .skill-group p { color: var(--muted); margin: 0; }
+    .timeline { border-left: 1px solid var(--line); padding-left: 22px; }
+    .timeline-item { position: relative; padding: 0 0 24px; }
+    .timeline-item::before { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); left: -27px; top: 8px; }
+    .timeline-item h3 { margin: 0; }
+    .timeline-item .meta { color: var(--accent-2); font-size: .88rem; }
+    .timeline-item p { color: var(--muted); margin: 6px 0 0; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: linear-gradient(120deg, rgba(139,156,255,.13), rgba(100,223,193,.08)); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+    footer { padding: 28px 0 42px; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 65px 0 55px; gap: 28px; }
+      .grid, .skills { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .contact-box, .section-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .navlinks a:nth-child(2) { display: none; }
+      nav { min-height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">RISHIMA<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science · Software Development</div>
+        <h1>Hi, I'm Rishima.<br /><span class="accent">I build practical</span><br />software solutions.</h1>
+        <p class="lead">
+          Computer Science Engineering undergraduate at VIT Bhopal with hands-on experience
+          in Python, Java, SQL, backend development, and building interactive applications.
+          I enjoy solving technical problems and turning ideas into working software.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn" href="mailto:rishima.s.sharma@gmail.com">Get in touch</a>
+          <a class="btn" href="https://github.com/rishima115" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="initials">RS</div>
+        <h3 style="margin:0 0 5px">Rishima Sharma</h3>
+        <p style="color:var(--muted); margin:0 0 18px">Software Engineering · Backend · Cybersecurity</p>
+        <div class="stat"><span>University</span><strong>VIT Bhopal</strong></div>
+        <div class="stat"><span>Degree</span><strong>B.Tech CSE</strong></div>
+        <div class="stat"><span>Graduation</span><strong>2027</strong></div>
+        <div class="stat"><span>CGPA</span><strong>8.76 / 10</strong></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A little about me</div><h2>About</h2></div>
+        </div>
+        <p class="lead">
+          I am a Computer Science student specializing in Cyber Security and Digital Forensics.
+          My project experience spans backend application development, database operations,
+          authentication systems, web technologies, and security-focused tools. I value clean,
+          practical solutions, continuous learning, and clear communication while working with a team.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">What I work with</div><h2>Technical Skills</h2></div>
+        </div>
+        <div class="skills">
+          <div class="card skill-group">
+            <h3>Languages</h3>
+            <p>Python, Java, SQL, JavaScript (ES6+), MATLAB</p>
+          </div>
+          <div class="card skill-group">
+            <h3>Backend & Web</h3>
+            <p>Flask, REST API fundamentals, HTML5, CSS3, JSON</p>
+          </div>
+          <div class="card skill-group">
+            <h3>Data & Databases</h3>
+            <p>SQLite, DBMS, CRUD operations, NumPy, Pandas, data processing</p>
+          </div>
+          <div class="card skill-group">
+            <h3>Core CS</h3>
+            <p>OOP, Data Structures & Algorithms, Operating Systems, Computer Networks</p>
+          </div>
+          <div class="card skill-group">
+            <h3>Testing & Tools</h3>
+            <p>Pytest, Git, GitHub, VS Code</p>
+          </div>
+          <div class="card skill-group">
+            <h3>Cloud & Analytics</h3>
+            <p>AWS EC2, IAM, Microsoft Excel, Power BI (foundational)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Selected work</div><h2>Projects</h2><p class="sub">A selection of software and technical projects.</p></div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>WAFinity 2.0 — Web Application Firewall</h3>
+            <p>Enhanced a modular Flask application that processes HTTP requests and detects SQL injection, XSS, and suspicious patterns. Implemented multi-stage input normalization, SQLite event logging, and an analytics dashboard. Evaluated 57 curated test cases with 100% accuracy and 18.973 ms average response time.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">JavaScript</span><span class="tag">Pytest</span></div>
+            <div class="card-links">
+              <a href="https://github.com/rishima115/Advanced-WAF-WAFinity" target="_blank" rel="noreferrer">GitHub Repository ↗</a>
+              <a href="https://advanced-waf-wafinity-uxxb.onrender.com/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Behavioral Authentication System</h3>
+            <p>Built a Python application that analyzes user interaction patterns for continuous identity verification. Developed feature extraction and anomaly-detection workflows and managed user profiles and behavioral records with SQLite.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">SQLite</span><span class="tag">Behavioral Biometrics</span></div>
+          </article>
+          <article class="card">
+            <h3>EncryptSafe Local — Offline Password Manager</h3>
+            <p>Developed a local-first desktop application with a modular GUI and database architecture. Implemented AES-CBC encryption, SQLite credential operations, and TOTP-based multi-factor authentication.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Tkinter</span><span class="tag">SQLite</span><span class="tag">PyCryptodome</span></div>
+          </article>
+          <article class="card">
+            <h3>The Breach — Interactive SOC Cyber Range</h3>
+            <p>Created a browser-based Security Operations Center simulation with interactive modules for SIEM log parsing, PCAP analysis, Base64 decoding, and phishing-header triage. Added command parsing, authentication gates, and progress tracking.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">MITRE ATT&CK</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Academic background</div><h2>Education & Leadership</h2></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Vellore Institute of Technology, Bhopal</h3>
+            <div class="meta">B.Tech. Computer Science Engineering · 2023–2027</div>
+            <p>Specialization: Cyber Security & Digital Forensics · CGPA: 8.76/10</p>
+          </div>
+          <div class="timeline-item">
+            <h3>AI Club, VIT Bhopal</h3>
+            <div class="meta">Event Team Lead (2025–2026) · Core Member (2024–2025)</div>
+            <p>Coordinated technical workshops, competitions, and club events; collaborated with teams on planning, participant communication, and event execution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Continuous learning</div><h2>Certifications</h2></div>
+        </div>
+        <div class="grid">
+          <div class="card"><p>IBM Cybersecurity Analyst Professional Certificate</p></div>
+          <div class="card"><p>AWS Academy Cloud Foundations</p></div>
+          <div class="card"><p>Blockchain and Its Applications — NPTEL</p></div>
+          <div class="card"><p>Bits and Bytes of Computer Networking — Google</p></div>
+          <div class="card"><p>Certified in Cybersecurity (CC)</p></div>
+          <div class="card"><p>GirlScript Summer of Code Contributor</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">Let's connect</div>
+            <h2>Have a project or opportunity?</h2>
+            <p class="sub">I'm open to connecting about software engineering and development opportunities.</p>
+          </div>
+          <div class="actions" style="margin:0">
+            <a class="btn primary" href="mailto:rishima.s.sharma@gmail.com">Email me</a>
+            <a class="btn" href="https://linkedin.com/in/rishima-sharma111" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/rishima115" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© 2026 Rishima Sharma · Built with HTML, CSS & JavaScript-free responsive styling.</div></footer>
+</body>
+</html>
